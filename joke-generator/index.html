@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Joke Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-laugh-beam"></i> Joke Generator</h1>
+                <p>Get a laugh every time you click!</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-item">
+                    <i class="fas fa-smile"></i>
+                    <div>
+                        <span class="stat-label">Total Jokes</span>
+                        <span class="stat-value" id="totalJokes">0</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    <div>
+                        <span class="stat-label">Favorites</span>
+                        <span class="stat-value" id="favCount">0</span>
+                    </div>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-spinner"></i>
+                    <div>
+                        <span class="stat-label">Status</span>
+                        <span class="stat-value" id="statusText">Ready</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Joke Display -->
+            <div class="joke-container">
+                <div class="joke-card">
+                    <!-- Joke Type Badge -->
+                    <div class="joke-type" id="jokeType">Loading...</div>
+
+                    <!-- Joke Content -->
+                    <div class="joke-content">
+                        <div id="jokeText" class="joke-text">
+                            Click "Get Joke" to start laughing!
+                        </div>
+                        <div id="punchline" class="punchline" style="display: none;"></div>
+                    </div>
+
+                    <!-- Joke Meta Info -->
+                    <div class="joke-meta">
+                        <small id="jokeCategory">General</small>
+                        <small id="jokeRating">⭐ 4.5/5</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Section -->
+            <div class="controls-section">
+                <!-- Main Buttons -->
+                <div class="button-group">
+                    <button id="getJokeBtn" class="btn btn-primary btn-lg">
+                        <i class="fas fa-dice"></i> Get Joke
+                    </button>
+                    <button id="togglePunchlineBtn" class="btn btn-secondary btn-lg" style="display: none;">
+                        <i class="fas fa-eye"></i> Show Punchline
+                    </button>
+                </div>
+
+                <!-- Secondary Buttons -->
+                <div class="button-group-secondary">
+                    <button id="favoriteBtn" class="btn btn-outline">
+                        <i class="far fa-heart"></i> Favorite
+                    </button>
+                    <button id="shareBtn" class="btn btn-outline">
+                        <i class="fas fa-share-alt"></i> Share
+                    </button>
+                    <button id="copyBtn" class="btn btn-outline">
+                        <i class="fas fa-copy"></i> Copy
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <label for="categoryFilter">Filter by Category:</label>
+                <select id="categoryFilter" class="select-filter">
+                    <option value="">All Categories</option>
+                    <option value="programming">Programming</option>
+                    <option value="knock-knock">Knock-Knock</option>
+                    <option value="general">General</option>
+                </select>
+            </div>
+
+            <!-- Favorites Section -->
+            <div class="favorites-section">
+                <h2><i class="fas fa-heart"></i> Favorite Jokes</h2>
+                <div id="favoritesList" class="favorites-list">
+                    <p class="empty-message">No favorites yet. Add some jokes to your favorites!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast Notifications -->
+        <div id="toast" class="toast"></div>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="spinner" style="display: none;">
+            <div class="spinner-circle"></div>
+            <p>Getting a joke for you...</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Random Joke Generator | Data from <a href="https://official-joke-api.appspot.com" target="_blank">Official Joke API</a></p>
+        <p><small>Built with HTML5, CSS3 & Vanilla JavaScript</small></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
